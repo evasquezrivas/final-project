@@ -91,7 +91,19 @@
     justify-content: center;
     color: black;
   }
+  
+  .black-left, .gray-left, .center-box, .gray-right, .black-right {
+  overflow: hidden;
+}
 
+  .black-left img, .gray-left img, .center-box img,
+  .gray-right img, .black-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+  
   .dates-title {
     position: absolute;
     top: 620px;
@@ -143,6 +155,7 @@
     width: 100%;
     height: 100%;
     display: block;
+    object-fit: cover;
     background: grey;
   }
   
@@ -313,8 +326,12 @@
     <img src="https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p185008_b_v7_bc.jpg" alt="The office">
   </div>
   
-  <div class="poster-two"></div>
-  <div class="poster-three"></div>
+  <div class="poster-two">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyWIIz2aVWVI3YkN2B1chfJ8kixK7wDM7xuBMx55kaPw&s=10" alt="Doomsday"></div>
+  
+  <div class="poster-three">
+  <img src="https://m.media-amazon.com/images/M/MV5BMjAzMDM0Nzg3OV5BMl5BanBnXkFtZTcwNzMxOTI1MQ@@._V1_.jpg" alt="Why did I get Married?"></div>
+  
   <div class="caption-one">text abt movie</div>
   <div class="caption-two">text abt movie</div>
   <div class="caption-three">text abt movie</div>
@@ -342,4 +359,41 @@
   }
   fit();
   window.addEventListener('resize', fit);
+  
+  let photos = [
+    "https://raw.githubusercontent.com/evasquezrivas/final-project/refs/heads/main/IMG_0415%202.jpeg",
+    "https://raw.githubusercontent.com/evasquezrivas/final-project/refs/heads/main/IMG_7615.jpeg",
+    "https://raw.githubusercontent.com/evasquezrivas/final-project/refs/heads/main/IMG_8402.jpeg",
+    "https://raw.githubusercontent.com/evasquezrivas/final-project/refs/heads/main/IMG_8471.jpeg",
+    "https://raw.githubusercontent.com/evasquezrivas/final-project/refs/heads/main/IMG_9778.jpeg",];
+  
+  let slots = [
+    document.querySelector('.black-left'),
+    document.querySelector('.gray-left'),
+    document.querySelector('.center-box'),
+    document.querySelector('.gray-right'),
+    document.querySelector('.black-right')
+  ];
+  
+  let current = 0;
+  
+  slots.forEach(function (slot) {
+    slot.appendChild(document.createElement('img'));
+  });
+
+  function showPhotos() {
+    slots.forEach(function (slot, i) {
+      let offset = i - 2; // -2, -1, 0, 1, 2 (center box is 0)
+      let index = ((current + offset) % photos.length + photos.length) % photos.length;
+      slot.querySelector('img').src = photos[index];
+    });
+  }
+  
+  document.querySelector('.next').addEventListener('click', function (e) {
+    e.preventDefault();
+    current = (current + 1) % photos.length;
+    showPhotos();
+  });
+  
+  showPhotos();
 </script>
