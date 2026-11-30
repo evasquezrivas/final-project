@@ -1,4 +1,7 @@
 <script src="https://cdn.jsdelivr.net/gh/netizenorg/netnet-standard-library@1.0.1/build/nn.min.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <style>
 
   *  { box-sizing: border-box; }
@@ -19,6 +22,7 @@
     display: flex;
     width: 1160px;
     height: 2500px;
+    flex-shrink: 0;
   }
 
   .title {
@@ -133,6 +137,15 @@
     height: 274px;
     background: grey;
   }
+  
+  .poster-one img, .poster-two img, .poster-three img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: block;
+    background: grey;
+  }
+  
   .poster-one {
     left: 97px;
   }
@@ -321,3 +334,12 @@
   <div class="triangle"></div>
   <div class="heart"></div>
 </div>
+
+<script>
+  function fit() {
+    let frame = document.querySelector('.frame');
+    frame.style.zoom = Math.min(1, window.innerWidth / 1160);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+</script>
