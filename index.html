@@ -2,6 +2,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
+<link rel="stylesheet" media="screen" href="https://fontlibrary.org/face/koskobold-bold" type="text/css"/>
+
 <style>
 
   *  { box-sizing: border-box; }
@@ -13,7 +15,7 @@
     min-height: 700vh;
     margin: 0;
     background: rgb(132, 71, 150);
-    font-family: Arial, sans-serif;
+    font-family: Kosko Bold, sans-serif;
     color: white;
   }
 
@@ -123,17 +125,43 @@
   }
   .calendar {
     position: absolute;
-    left: 589px;
-    top: 600px;
+    left: 590px;
+    top: 590px;
     width: 519px;
-    height: 452px;
-    background: grey;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    height: 460px;
+    background: white;
+    display: block;
+    font-size: 15px;
+    padding: 15px;
+  }
+  
+  .calendar table {
+    width: 92%;
+    height: 92%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    text-align: center;
+    color: black;
+  }
+  
+  .calendar caption {
+    font-size: 25px;
+    padding-bottom: 10px;
+    background: red;
+    font-weight: bold;
+    color: white;
+  }
+  
+  .calendar td, .calendar th {
+    border: 1px solid black;
     font-size: 15px;
   }
 
+  .calendar .special {
+    background: red;
+    color: white;
+  }
+  
   .movie-title {
     position: absolute;
     top: 1150px;
@@ -318,7 +346,17 @@
 
   <div class="dates-title">Important dates coming up</div>
   <div class="dates">text box here</div>
-  <div class="calendar">calendar</div>
+  <div class="calendar">
+  <table>
+    <caption>December 2026</caption>
+    <tr><th>S</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th></tr>
+    <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><td>6</td><td>7</td><td>8</td><td>9</td><td class="special">10</td><td>11</td><td>12</td></tr>
+    <tr><td>13</td><td>14</td><td>15</td><td>16</td><td class="special">17</td><td>18</td><td>19</td></tr>
+    <tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td class="special">25</td><td>26</td></tr>
+    <tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+  </table>
+  </div>
   
   <div class="movie-title">Movie Journal!</div>
   
